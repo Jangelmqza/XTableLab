@@ -136,6 +136,10 @@ export function App() {
       root.classList.remove('light');
       root.classList.add('dark');
     }
+    const metaThemeColor = document.querySelector('meta[name="theme-color"]');
+    if (metaThemeColor) {
+      metaThemeColor.setAttribute('content', theme === 'light' ? '#f8fafc' : '#0f172a');
+    }
   }, [theme]);
 
   const toggleTheme = useCallback(() => {

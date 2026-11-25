@@ -1,9 +1,10 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import type { ElementData } from '../../types/element';
 import { CATEGORY_COLORS, PHASE_NAMES } from '../../data/elementsData';
 import { BohrModel } from './BohrModel';
 import { formatElectronConfiguration } from '../../utils/electronConfig';
 import { formatAtomicMass } from '../../utils/format';
+import { useModalFocusTrap } from '../../hooks/useModalFocusTrap';
 import {
   X,
   Scale,
@@ -39,6 +40,9 @@ export const ElementModal: React.FC<ElementModalProps> = ({
 }) => {
   const [activeTab, setActiveTab] = useState<'quick' | 'deep'>('quick');
   const [copiedLink, setCopiedLink] = useState(false);
+  const dialogRef = useRef<HTMLDivElement>(null);
+
+  useModalFocusTrap(Boolean(element), dialogRef);
 
   // Keyboard navigation inside modal: Escape to close, Arrows to cycle elements
   useEffect(() => {
@@ -146,7 +150,9 @@ export const ElementModal: React.FC<ElementModalProps> = ({
       className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5 bg-slate-950/85 backdrop-blur-md overflow-y-auto"
     >
       <div
-        className="bg-slate-900 border border-slate-700/80 rounded-2xl w-full max-w-4xl shadow-2xl overflow-hidden flex flex-col max-h-[92vh] max-h-[92dvh] my-auto"
+        ref={dialogRef}
+        tabIndex={-1}
+        className="bg-slate-900 border border-slate-700/80 rounded-2xl w-full max-w-4xl shadow-2xl overflow-hidden flex flex-col max-h-[92vh] max-h-[92dvh] my-auto focus:outline-none"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header Bar */}
@@ -168,7 +174,7 @@ export const ElementModal: React.FC<ElementModalProps> = ({
 
             <div>
               <div className="flex items-center gap-2 flex-wrap">
-                <h2 className="text-xl sm:text-2xl font-black text-white">
+                <h2 id="element-modal-title" className="text-xl sm:text-2xl font-black text-white">
                   {element.name}
                 </h2>
                 <span className="text-xs sm:text-sm text-slate-400 font-mono">

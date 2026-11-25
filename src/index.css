@@ -94,21 +94,32 @@
 }
 
 /* ==========================================================================
-   LIGHT MODE STYLING & ACCESSIBILITY HIGH CONTRAST
+   LIGHT MODE STYLING & ACCESSIBILITY HIGH CONTRAST (CSS Tokens)
    ========================================================================== */
 html.light {
   color-scheme: light;
+  --xt-bg-page: #f8fafc;
+  --xt-bg-subtle: #f1f5f9;
+  --xt-bg-surface: #ffffff;
+  --xt-bg-elevated: #e2e8f0;
+  --xt-border: #e2e8f0;
+  --xt-border-strong: #cbd5e1;
+  --xt-text-1: #0f172a;
+  --xt-text-2: #1e293b;
+  --xt-text-3: #334155;
+  --xt-text-4: #475569;
+  --xt-text-5: #64748b;
 }
 
 html.light body {
-  background-color: #f8fafc;
-  color: #1e293b;
+  background-color: var(--xt-bg-page);
+  color: var(--xt-text-2);
 }
 
 /* App Background Containers */
 html.light .min-h-screen.bg-slate-950 {
-  background-color: #f8fafc;
-  color: #1e293b;
+  background-color: var(--xt-bg-page);
+  color: var(--xt-text-2);
 }
 
 html.light .bg-slate-950,
@@ -122,12 +133,12 @@ html.light .bg-slate-950\/40,
 html.light .bg-slate-950\/30,
 html.light .bg-slate-950\/20,
 html.light .bg-slate-950\/10 {
-  background-color: #f1f5f9;
+  background-color: var(--xt-bg-subtle);
 }
 
 html.light header.bg-slate-950\/90 {
   background-color: rgba(255, 255, 255, 0.9);
-  border-bottom-color: #e2e8f0;
+  border-bottom-color: var(--xt-border);
 }
 
 html.light .bg-slate-900,
@@ -140,16 +151,15 @@ html.light .bg-slate-900\/60,
 html.light .bg-slate-900\/50,
 html.light .bg-slate-900\/40,
 html.light .bg-slate-900\/30 {
-  background-color: #ffffff;
+  background-color: var(--xt-bg-surface);
 }
 
-html.light .bg-slate-800 {
-  background-color: #e2e8f0;
-}
-
+html.light .bg-slate-800,
 html.light .bg-slate-800\/90,
-html.light .bg-slate-800\/80 {
-  background-color: #e2e8f0;
+html.light .bg-slate-800\/80,
+html.light .bg-slate-700,
+html.light .bg-slate-700\/30 {
+  background-color: var(--xt-bg-elevated);
 }
 
 html.light .bg-slate-800\/70,
@@ -158,12 +168,7 @@ html.light .bg-slate-800\/50,
 html.light .bg-slate-800\/40,
 html.light .bg-slate-800\/30,
 html.light .bg-slate-800\/20 {
-  background-color: #f1f5f9;
-}
-
-html.light .bg-slate-700,
-html.light .bg-slate-700\/30 {
-  background-color: #e2e8f0;
+  background-color: var(--xt-bg-subtle);
 }
 
 /* Sub-panels, text boxes and cards inside modals/dialogs in light mode */
@@ -177,11 +182,12 @@ html.light .bg-slate-900 .bg-slate-950\/60,
 html.light .bg-slate-900 .bg-slate-950\/50,
 html.light .bg-slate-900 .bg-slate-950\/40,
 html.light .bg-slate-900 .bg-slate-950\/30 {
-  background-color: #f8fafc;
-  border-color: #e2e8f0;
+  background-color: var(--xt-bg-page);
+  border-color: var(--xt-border);
 }
 
 /* Borders */
+html.light .border-slate-900,
 html.light .border-slate-800,
 html.light .border-slate-800\/90,
 html.light .border-slate-800\/80,
@@ -189,7 +195,7 @@ html.light .border-slate-800\/70,
 html.light .border-slate-800\/60,
 html.light .border-slate-800\/50,
 html.light .border-slate-800\/40 {
-  border-color: #e2e8f0;
+  border-color: var(--xt-border);
 }
 
 html.light .border-slate-700,
@@ -197,7 +203,7 @@ html.light .border-slate-700\/80,
 html.light .border-slate-700\/60,
 html.light .border-slate-700\/50,
 html.light .border-slate-700\/40 {
-  border-color: #cbd5e1;
+  border-color: var(--xt-border-strong);
 }
 
 html.light .border-slate-600,
