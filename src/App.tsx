@@ -569,7 +569,7 @@ export function App() {
               <span className="text-slate-600">{APP_BUILD_DATE}</span>
               <span className="text-slate-700">·</span>
               <a
-                href="https://github.com/Jangelmqza/XTableLab/releases"
+                href="https://github.com/Jangelmqza/XTableLab/blob/main/CHANGELOG.md"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-slate-500 hover:text-sky-400 transition-colors underline underline-offset-2"

@@ -44,8 +44,22 @@ export default defineConfig({
         ],
       },
       workbox: {
-        // Cachear todos los assets del build
+        // Cachear assets principales; Three.js y el simulador 3D se cachean bajo demanda
         globPatterns: ['**/*.{js,css,html,ico,png,svg,woff2}'],
+        globIgnores: ['**/three-vendor-*.js', '**/Vsepr3DSimulator-*.js'],
+        runtimeCaching: [
+          {
+            urlPattern: /\/assets\/(three-vendor|Vsepr3DSimulator)-.*\.js$/,
+            handler: 'CacheFirst',
+            options: {
+              cacheName: 'vsepr-3d-chunks',
+              expiration: {
+                maxEntries: 4,
+                maxAgeSeconds: 60 * 60 * 24 * 30,
+              },
+            },
+          },
+        ],
       },
       devOptions: {
         // Activar el SW también en desarrollo para probar
