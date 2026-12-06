@@ -164,11 +164,17 @@ export function App() {
         return;
       }
 
-      // Do not intercept global navigation shortcuts while a modal dialog is open
-      if (selectedElement !== null || isInfoModalOpen) {
+      // Do not intercept global navigation shortcuts while a modal dialog is open.
+      // With the element sheet open, ? / F1 must NOT stack the guide on top
+      // (two focus traps would fight and a single Esc would close both).
+      if (selectedElement !== null) {
+        if (e.key === '?' || e.key === 'F1') e.preventDefault();
+        return;
+      }
+      if (isInfoModalOpen) {
         if (e.key === '?' || e.key === 'F1') {
           e.preventDefault();
-          setIsInfoModalOpen((prev) => !prev);
+          setIsInfoModalOpen(false);
         }
         return;
       }

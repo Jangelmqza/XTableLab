@@ -4,6 +4,7 @@
  *   git commit -m "chore: bump version to X.X.X"
  *
  * Historial:
+ *  2.3.0 (2026-12-05) — Accesibilidad en modales (focus trap, bloqueo de scroll, retorno de foco y aria-labelledby), sin modales apilados al pulsar ? / F1 con la ficha abierta, tokens CSS para el Modo Claro, metadatos SEO/OpenGraph con theme-color dinámico, CI en GitHub Actions, generador del quiz extraído a utils, configuración electrónica unificada, Three.js en chunk propio, licencia MIT y parches de seguridad de dependencias.
  *  2.2.0 (2026-11-12) — Barra de acciones en modal móvil al final del scroll sin tapar contenido ni desbordarse, controles de desplazamiento horizontal z-40 en cuadrícula, coincidencia exacta destacada en vista Tabla, placeholder móvil optimizado, márgenes de navegación/celdas y espacio en pie de página.
  *  2.1.1 (2026-11-11) — Correcciones completas de contraste en Modo Claro (fichas, constantes, modelo de Bohr y sub-paneles), búsqueda por relevancia con coincidencia exacta destacada (Fe, Oro), convención IUPAC para masas atómicas (Po [209]), unificación de configuración electrónica cuántica en ambas pestañas, navegación responsive y soporte de desplazamiento táctil/arrastre en cuadrícula.
  *  2.0.0 (2026-10-19) — Módulo de Geometría Molecular 3D (VSEPR / RPECV): Visualizador WebGL interactivo con Three.js, rotación táctil/ratón, zoom, auto-rotación, inspección tridimensional de moléculas reales de SN 2 a 6, representación de nubes de pares solitarios (LP), vector dipolar neto, ángulos reales vs ideales, hibridación orbital (sp a sp³d²) y constructor interactivo Sandbox AXE.
@@ -13,6 +14,6 @@
  *  1.1.0 (2026-10-01) — Mejoras críticas: Vista móvil adaptable (Fichas), Deep Linking por URL, botón compartir elemento, persistencia de quizzes en localStorage y soporte de instalación PWA.
  *  1.0.0 (2026-10-01) — Lanzamiento inicial: tabla interactiva, 5 simuladores, quizzes
  */
-export const APP_VERSION = '2.2.0';
-export const APP_BUILD_DATE = '2026-11-12';
+export const APP_VERSION = '2.3.0';
+export const APP_BUILD_DATE = '2026-12-05';
 
